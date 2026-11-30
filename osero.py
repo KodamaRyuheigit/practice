@@ -16,6 +16,7 @@ def player1_input(boad):
         if 0<= A <=7 and 0<= B <=7:
             if boad[A][B]=="   ":
                 if (A,B) in can_place(boad," o "):
+                    print("置けました")
                     return A,B," o "
                 else:
                     print("ここには置けません")
@@ -26,10 +27,11 @@ def player1_input(boad):
 
 def player2_input(boad):
     while True:
-        A, B = map(int, input("Player1:").split())
+        A, B = map(int, input("Player2:").split())
         if 0<= A <=7 and 0<= B <=7:
             if boad[A][B]=="   ":
                if (A,B) in can_place(boad," x "):
+                    print("置けました")
                     return A,B," x "
                else: 
                    print("ここには置けません")
