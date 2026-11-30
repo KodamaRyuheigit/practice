@@ -84,7 +84,7 @@ def can_place(boad,symbol):
                         else:
                             break
                 #下方向
-                 if i+1 < 8 and boad[i+1][j] == enemy:
+                if i+1 < 8 and boad[i+1][j] == enemy:
                     for k in range(2, 8):
                         if i+k >= 8:
                             break
@@ -151,13 +151,12 @@ def update_boad(boad,A,B,symbol):
     else:
         enemy = " o "
     boad[A][B] = symbol
-    if boad[A]
 
 def main():
     boad = creat_boad()
     display_boad(boad)
     while True:
         A,B,symbol=player1_input(boad)
-        update_boad(boad,A,B,symbol)
+        A,B,symbol=player2_input(boad)
 if __name__ == "__main__":
     main()
