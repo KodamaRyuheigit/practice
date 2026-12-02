@@ -59,7 +59,8 @@ class Game:
                             if board[i][j-k] == enemy:
                                 continue
                             elif board[i][j-k] == "   ":
-                                self.places[(i,j-k)]=[]
+                                if (i,j-k) not in self.places:
+                                    self.places[(i,j-k)]=[]
                                 for l in range(1,k):
                                     self.places[(i, j-k)].append((i,j-k+l))
                                 break
@@ -73,7 +74,8 @@ class Game:
                             if board[i][j+k] == enemy:
                                 continue
                             elif board[i][j+k] == "   ":
-                                self.places[(i,j+k)]=[]
+                                if (i,j+k) not in self.places:
+                                    self.places[(i,j+k)]=[]
                                 for l in range(1,k):
                                     self.places[(i,j+k)].append((i, j+k-l))
                                 break
@@ -87,7 +89,8 @@ class Game:
                             if board[i-k][j] == enemy:
                                 continue
                             elif board[i-k][j] == "   ":
-                                self.places[(i-k,j)]=[]
+                                if (i-k,j) not in self.places:
+                                    self.places[(i-k,j)]=[]
                                 for l in range(1,k):
                                     self.places[(i-k,j)].append((i-k+l, j))
                                 break
@@ -101,7 +104,8 @@ class Game:
                             if board[i+k][j] == enemy:
                                 continue
                             elif board[i+k][j] == "   ":
-                                self.places[(i+k,j)]=[]
+                                if (i+k,j) not in self.places:
+                                    self.places[(i+k,j)]=[]
                                 for l in range(1,k):
                                     self.places[(i+k,j)].append((i+k-l, j))
                                 break
@@ -115,7 +119,8 @@ class Game:
                             if board[i-k][j-k] == enemy:
                                 continue
                             elif board[i-k][j-k] == "   ":
-                                self.places[(i-k,j-k)]=[]
+                                if (i-k,j-k) not in self.places:
+                                    self.places[(i-k,j-k)]=[]
                                 for l in range(1,k):
                                     self.places[(i-k,j-k)].append((i-k+l, j-k+l))
                                 break
@@ -129,7 +134,8 @@ class Game:
                             if board[i-k][j+k] == enemy:
                                 continue
                             elif board[i-k][j+k] == "   ":
-                                self.places[(i-k,j+k)]=[]
+                                if (i-k,j+k) not in self.places:
+                                    self.places[(i-k,j+k)]=[]
                                 for l in range(1,k):
                                     self.places[(i-k,j+k)].append((i-k+l, j+k-l))
                                 break
@@ -143,7 +149,8 @@ class Game:
                             if board[i+k][j-k] == enemy:
                                 continue
                             elif board[i+k][j-k] == "   ":
-                                self.places[(i+k,j-k)]=[]
+                                if (i+k,j-k) not in self.places:
+                                    self.places[(i+k,j-k)]=[]
                                 for l in range(1,k):
                                     self.places[(i+k,j-k)].append((i+k-l, j-k+l))
                                 break
@@ -157,7 +164,8 @@ class Game:
                             if board[i+k][j+k] == enemy:
                                 continue
                             elif board[i+k][j+k] == "   ":
-                                self.places[(i+k,j+k)]=[]
+                                if (i+k,j+k) not in self.places:
+                                    self.places[(i+k,j+k)]=[]
                                 for l in range(1,k):
                                     self.places[(i+k,j+k)].append((i+k-l, j+k-l))
                                 break
