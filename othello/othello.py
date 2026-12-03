@@ -10,19 +10,19 @@ def display_board(board):
         print('|'.join(board[i]))
         print("-------------------------------")
 
-def player1_input(game,board): 
+def player_input(game,board,symbol): 
     while True:
         while True:
             try:
-                A, B = map(int, input("Player1:").split())
+                A, B = map(int, input().split())
                 break
             except ValueError:
                 print("入力方法が間違っています。例:3 6")
         if 0<= A <=7 and 0<= B <=7:
             if board[A][B]=="   ":
-                if (A,B) in game.can_place(board," o "):
+                if (A,B) in game.can_place(board,symbol):
                     print("置けました")
-                    return A,B," o "
+                    return A,B,symbol
                 else:
                     print("ここには置けません")
             else:
@@ -30,25 +30,6 @@ def player1_input(game,board):
         else:
             print("範囲外です")
 
-def player2_input(game,board):
-    while True:
-        while True:
-            try:
-                A, B = map(int, input("Player2:").split())
-                break
-            except ValueError:
-                print("入力方法が間違っています。例:3 6")
-        if 0<= A <=7 and 0<= B <=7:
-            if board[A][B]=="   ":
-               if (A,B) in game.can_place(board," x "):
-                    print("置けました")
-                    return A,B," x "
-               else: 
-                   print("ここには置けません")
-            else:
-                print("ここには置けません")
-        else:
-            print("範囲外です")
 class Game:
     def __init__(self):
         self.places = {}
@@ -218,7 +199,8 @@ def main():
     game=Game()
     while True:
         if game.can_place(board," o "):
-            A,B,symbol=player1_input(game,board)
+            print("Player1 置く場所を入力してください")
+            A,B,symbol=player_input(game,board," o ")
             game.update_board(board,A,B,symbol)
             display_board(board)
         else:
@@ -227,7 +209,8 @@ def main():
                 judge_win(board)
                 break
         if game.can_place(board," x "):
-            A,B,symbol=player2_input(game,board)
+            print("Player2:置く場所を入力してください")
+            A,B,symbol=player_input(game,board," x ")
             game.update_board(board,A,B,symbol)
             display_board(board)
         else:
