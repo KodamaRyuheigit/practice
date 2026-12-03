@@ -1,4 +1,4 @@
-def creat_board():
+def create_board():
     board = [["   " for i in range(8)] for i in range(8)]
     board[3][3]=" o "
     board[4][4]=" o "
@@ -194,7 +194,7 @@ def judge_win(board):
     else:
         print("DRAW")
 def main():
-    board = creat_board()
+    board = create_board()
     display_board(board)
     game=Game()
     while True:
