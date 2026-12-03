@@ -32,7 +32,12 @@ def player1_input(game,board):
 
 def player2_input(game,board):
     while True:
-        A, B = map(int, input("Player2:").split())
+        while True:
+            try:
+                A, B = map(int, input("Player2:").split())
+                break
+            except ValueError:
+                print("入力方法が間違っています。例:3 6")
         if 0<= A <=7 and 0<= B <=7:
             if board[A][B]=="   ":
                if (A,B) in game.can_place(board," x "):
