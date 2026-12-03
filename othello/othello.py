@@ -188,8 +188,8 @@ class Game:
             enemy = " x "
         else:
             enemy = " o "
-        board[A][B] = symbol
         if (A,B) in self.places:
+            board[A][B] = symbol
             for i,j in self.places[(A,B)]:
                 board[i][j]=symbol
 def count_symbol(board):
